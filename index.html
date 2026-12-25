@@ -40,14 +40,25 @@ output{display:block;font-weight:700;margin-top:6px;white-space:pre-line}
 #menu[lang=lo]{font-family:Warnjai,"Noto Sans Lao",sans-serif;font-weight:700}#menu[lang=lo] summary,#menu[lang=lo] h3{color:#1c7ad9}#ml button[aria-pressed=true]{background:#1256b8;color:#fff}
 textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px}
 </style><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17181a">
 <meta name="apple-mobile-web-app-title" content="fx-4500PA">
 <link rel="apple-touch-icon" href="icon.png">
 <style>body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button{touch-action:manipulation}</style>
 <style>
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
-#c{flex:none;width:380px;box-sizing:border-box;margin:0;transform-origin:center;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#17181a}
+body{position:fixed;inset:0;box-sizing:border-box}
+#c{box-sizing:border-box;display:flex;flex-direction:column;width:100%;max-width:500px;height:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;padding:6px 10px;-webkit-user-select:none;user-select:none}
+#c>*{flex-shrink:0}
 #c .br>b{letter-spacing:0;font-size:12px!important}
+#c #lcd{flex:1 1 0;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#c #f{flex:5 1 0;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+#c #n{flex:4.6 1 0;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#c .k{display:flex;flex-direction:column;min-height:0}
+#c .k small{flex:none;font-size:10px}
+#c .k button{flex:1 1 0;min-height:0;font-size:14px;border-radius:7px}
+#c .n button{font-size:22px}
+#c #mt{font-size:10px}
 #menu,#help{overscroll-behavior:contain;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 </style>
 </head><body>
@@ -303,9 +314,6 @@ $("hl").onclick=e=>{if(e.target.dataset.l)help(e.target.dataset.l)};
 draw();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 <script>
-function fit(){const c=document.getElementById("c"),s=getComputedStyle(document.body),h=document.body.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);
-c.style.transform="scale("+Math.min((document.body.clientWidth-8)/c.offsetWidth,(h-8)/c.offsetHeight)+")"}
-addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);fit();
 document.addEventListener("touchmove",e=>{if(!e.target.closest("#menu,#help"))e.preventDefault()},{passive:false});
 </script>
 </body></html>
