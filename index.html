@@ -43,6 +43,13 @@ textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px}
 <meta name="apple-mobile-web-app-title" content="fx-4500PA">
 <link rel="apple-touch-icon" href="icon.png">
 <style>body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button{touch-action:manipulation}</style>
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#c{flex:none;width:380px;box-sizing:border-box;margin:0;transform-origin:center;-webkit-user-select:none;user-select:none}
+#c .br>b{letter-spacing:0;font-size:12px!important}
+#menu,#help{overscroll-behavior:contain;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+</style>
 </head><body>
 <div id="c"><div class="br"><span>CASIO <small><i>fx-4500PA</i></small></span><button class="hb" id="mb" lang="lo">ເມນູສູດ</button><button class="hb" id="hb" lang="lo">ຄູ່ມື</button><b>DOT MATRIX LCD</b></div><div class="sc">SCIENTIFIC CALCULATOR</div>
 <div id="lcd"><div id="i"></div><div id="u"></div><div id="d"></div></div>
@@ -295,4 +302,10 @@ $("hx").onclick=()=>$("help").style.display="none";
 $("hl").onclick=e=>{if(e.target.dataset.l)help(e.target.dataset.l)};
 draw();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+<script>
+function fit(){const c=document.getElementById("c"),s=getComputedStyle(document.body),h=document.body.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);
+c.style.transform="scale("+Math.min((document.body.clientWidth-8)/c.offsetWidth,(h-8)/c.offsetHeight)+")"}
+addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);fit();
+document.addEventListener("touchmove",e=>{if(!e.target.closest("#menu,#help"))e.preventDefault()},{passive:false});
+</script>
 </body></html>
